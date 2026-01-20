@@ -1,0 +1,21 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: project1doc-deployment
+  labels:
+    app: project1doc
+spec:
+  replicas: 3
+  selector:
+    matchLabels:
+      app: project1doc
+  template:
+    metadata:
+      labels:
+        app: project1doc
+    spec:
+      containers:
+      - name: project1doc-container
+        image: harshit1garg/project1img2:latest
+        ports:
+        - containerPort: 80
